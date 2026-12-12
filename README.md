@@ -11,6 +11,8 @@ Shah et al. (AAAI-26): identifying how rice fields in Punjab, India were sown an
 | --- | --- |
 | `CMPE_257_Project.ipynb` | Full project notebook (Google Colab): data exploration, model training, evaluation and error analysis |
 | `CMPE257_Rice_Presentation.pdf` | Final presentation slides |
+| `CMPE257_Final_Report.pdf` | Final project report (IEEE two-column format) |
+| `requirements.txt` | Python dependencies for running outside Colab |
 
 ## Prediction tasks
 
@@ -60,28 +62,31 @@ compressed to 64 PCA components.
 
 On the DSR test set, Random Forest reached the highest weighted F1 (0.750), although CatBoost was selected by
 cross-validation. The paper used a different (random, ungrouped) split and tuning, so its scores are a reference
-point rather than a direct comparison. See the slides for details.
+point rather than a direct comparison. See the report and slides for details.
 
 ## How to run
 
-1. Open `CMPE_257_Project.ipynb` in [Google Colab](https://colab.research.google.com/).
+1. Open `CMPE_257_Project.ipynb` in [Google Colab](https://colab.research.google.com/). To run locally instead, use
+   Python 3.10+ and `pip install -r requirements.txt`.
 2. Run section 1. If the data are not found, it clones the
    [reference repository](https://github.com/microsoft/rice-irrigation-mapping-s1s2) and loads the feature files from it.
 3. Section 7 installs the training packages: `scikit-learn>=1.5,<2`, `lightgbm>=4.5,<5`, `xgboost>=2.1,<4`,
-   `catboost>=1.2.7,<2`, `pyarrow>=16`.
+   `catboost>=1.2.7,<2`, `pyarrow>=16`, `seaborn>=0.13`.
 4. In section 8, choose `TASK` (`"DSR"`, `"AWD"` or `"ALL"`) and `FEATURE_SET` (`"HC_SE"` or `"HC_PCA64_SE"`), then run
    sections 8–15. The saved notebook shows the `DSR` / `HC_PCA64_SE` run.
 5. Outputs (split, settings, fitted models, validation and test tables, predictions) are saved to
    `simple_results/<RUN_NAME>/<TASK>/<FEATURE_SET>/`. Set `SAVE_TO_DRIVE = True` to save them to Google Drive instead.
+6. After running all six `TASK` x `FEATURE_SET` combinations, cell 12.1 combines them into
+   `simple_results/<RUN_NAME>/all_runs_summary.csv` (the results table above).
 
-Random seed: 42. The feature-error analysis in section 14.3 runs only for the DSR task.
+Random seed: 42. The feature-error analysis in section 14.3 runs for the binary tasks (DSR and AWD).
 
 ### Notebook sections
 
 | Sections | Content |
 | --- | --- |
 | 1–6 | Data loading, cleaning, correlation, PCA and Presto exploration |
-| 7–12 | Task and feature setup, grouped split, model training, model comparison, test evaluation |
+| 7–12 | Task and feature setup, grouped split, model training, model comparison, test evaluation, combined results (12.1) |
 | 13–15 | Random Forest vs. CatBoost evaluation, feature importance, error analysis, inference |
 
 ## Reference
